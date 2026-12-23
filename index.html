@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNIQUE SPOOFER — HWID Spoofer | Permanent &amp; Temp</title>
+<meta name="description" content="UNIQUE SPOOFER — the #1 HWID spoofer. Permanent & temporary spoofing, fair prices, one-time & lifetime. Undetected, fast, reliable.">
+<link rel="icon" type="image/png" href="logo.png">
+<style>
+  :root{
+    --bg:#000; --bg2:#0a0a0a; --card:#111; --card2:#161616;
+    --border:#2a2a2a; --border-bright:#4a4a4a;
+    --text:#fff; --muted:#9a9a9a; --dim:#6b6b6b;
+    --silver:linear-gradient(180deg,#ffffff 0%,#d9d9d9 35%,#8f8f8f 55%,#e8e8e8 70%,#6e6e6e 100%);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:"Segoe UI",Arial,Helvetica,sans-serif;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:#fff;color:#000}
+
+  /* ---------- background glow ---------- */
+  .glow{position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(700px 420px at 50% -80px, rgba(255,255,255,.13), transparent 65%),
+      radial-gradient(600px 400px at 12% 30%, rgba(255,255,255,.05), transparent 60%),
+      radial-gradient(600px 400px at 88% 70%, rgba(255,255,255,.05), transparent 60%);
+  }
+  .noise{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+  /* ---------- nav ---------- */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 5vw;background:rgba(0,0,0,.78);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1px solid var(--border-bright);box-shadow:0 0 16px rgba(255,255,255,.25)}
+  .brand b{letter-spacing:.28em;font-size:15px}
+  .brand span{display:block;font-size:10px;letter-spacing:.42em;color:var(--muted);margin-top:2px}
+  .nav-links{display:flex;gap:30px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .nav-links a:hover{color:#fff}
+  .nav-cta{border:1px solid #fff;padding:9px 20px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;transition:.2s}
+  .nav-cta:hover{background:#fff;color:#000}
+  @media(max-width:760px){.nav-links{display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;z-index:1;text-align:center;padding:165px 20px 90px}
+  .hero img.logo{width:min(340px,72vw);height:auto;border-radius:50%;
+    filter:drop-shadow(0 0 34px rgba(255,255,255,.35)) drop-shadow(0 0 90px rgba(255,255,255,.14));
+    animation:float 6s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  .hero h1{margin-top:38px;font-size:clamp(42px,7vw,82px);font-weight:900;letter-spacing:.14em;line-height:1.05}
+  .hero h1 .metal{background:varius(--silver);background:linear-gradient(180deg,#fff 10%,#c9c9c9 40%,#777 52%,#f2f2f2 68%,#5c5c5c 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .sub{margin-top:16px;color:var(--muted);font-size:16px;letter-spacing:.12em;text-transform:uppercase}
+  .hero .rule{display:flex;align-items:center;gap:14px;justify-content:center;margin:26px auto 0;max-width:420px;color:var(--muted)}
+  .hero .rule:before,.hero .rule:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#666,transparent)}
+  .hero .rule span{font-size:12px;letter-spacing:.35em}
+  .hero p.lead{max-width:620px;margin:26px auto 0;color:#c9c9c9;font-size:17px;line-height:1.7}
+  .cta-row{margin-top:36px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+  .btn{padding:15px 34px;font-size:13px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;border:1px solid #fff;transition:.2s;cursor:pointer}
+  .btn.white{background:#fff;color:#000}
+  .btn.white:hover{box-shadow:0 0 26px rgba(255,255,255,.45)}
+  .btn.ghost{background:transparent;color:#fff}
+  .btn.ghost:hover{background:#fff;color:#000}
+  .hero-stats{margin:56px auto 0;max-width:760px;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border)}
+  .hero-stats div{background:var(--bg2);padding:22px 10px}
+  .hero-stats b{display:block;font-size:26px;letter-spacing:.05em}
+  .hero-stats span{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+  @media(max-width:640px){.hero-stats{grid-template-columns:repeat(2,1fr)}}
+
+  /* ---------- sections ---------- */
+  section{position:relative;z-index:1;padding:90px 5vw;max-width:1180px;margin:0 auto}
+  .eyebrow{text-align:center;font-size:12px;letter-spacing:.4em;text-transform:uppercase;color:var(--muted)}
+  h2{text-align:center;font-size:clamp(30px,4.5vw,48px);letter-spacing:.1em;margin-top:14px;text-transform:uppercase}
+  .sec-sub{text-align:center;color:var(--muted);max-width:600px;margin:16px auto 0;line-height:1.7}
+
+  /* features */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:52px}
+  @media(max-width:860px){.grid3{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--border);padding:32px 28px;transition:.25s}
+  .card:hover{border-color:#fff;transform:translateY(-4px);box-shadow:0 14px 40px rgba(255,255,255,.07)}
+  .card .ic{width:52px;height:52px;border:1px solid var(--border-bright);border-radius:50%;display:grid;place-items:center;font-size:22px;margin-bottom:18px}
+  .card h3{font-size:16px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+  .card p{color:var(--muted);line-height:1.7;font-size:15px}
+
+  /* ---------- pricing ---------- */
+  .pricing-wrap{padding-top:20px}
+  .toggle{display:flex;justify-content:center;margin:44px 0 10px}
+  .toggle-inner{display:flex;border:1px solid var(--border-bright);padding:4px;gap:4px}
+  .toggle-inner button{background:transparent;border:none;color:var(--muted);padding:12px 26px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;font-weight:700}
+  .toggle-inner button.active{background:#fff;color:#000}
+  .prices{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:36px}
+  @media(max-width:860px){.prices{grid-template-columns:1fr}}
+  .price-card{background:var(--card);border:1px solid var(--border);padding:38px 34px;position:relative;overflow:hidden}
+  .price-card.pop{border-color:#fff;box-shadow:0 0 0 1px #fff,0 0 44px rgba(255,255,255,.12)}
+  .badge{position:absolute;top:20px;right:-38px;transform:rotate(45deg);background:#fff;color:#000;font-size:11px;font-weight:800;letter-spacing:.14em;padding:6px 44px}
+  .price-card .kind{font-size:12px;letter-spacing:.35em;text-transform:uppercase;color:var(--muted)}
+  .price-card h3{font-size:26px;letter-spacing:.1em;margin-top:10px;text-transform:uppercase}
+  .price-card .desc{color:var(--muted);margin-top:10px;line-height:1.7;font-size:15px;min-height:52px}
+  .price-row{display:flex;align-items:flex-end;gap:8px;margin:26px 0 6px}
+  .price-row .amount{font-size:52px;font-weight:900;line-height:1}
+  .price-row .per{color:var(--muted);font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding-bottom:8px}
+  .price-note{color:var(--dim);font-size:13px}
+  .price-card ul{list-style:none;margin:26px 0 30px;display:grid;gap:12px}
+  .price-card li{color:#d6d6d6;font-size:15px;padding-left:26px;position:relative}
+  .price-card li:before{content:"✓";position:absolute;left:0;color:#fff;font-weight:800}
+  .price-card .btn{width:100%;text-align:center}
+  .compare{margin-top:22px;background:var(--card);border:1px solid var(--border);padding:26px 30px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .compare div b{letter-spacing:.12em;text-transform:uppercase;font-size:14px;display:block;margin-bottom:6px}
+  .compare div p{color:var(--muted);font-size:14px;line-height:1.6}
+  @media(max-width:640px){.compare{grid-template-columns:1fr}}
+
+  /* how it works */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:52px}
+  @media(max-width:860px){.steps{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){.steps{grid-template-columns:1fr}}
+  .step{border:1px solid var(--border);padding:30px 24px;background:var(--bg2)}
+  .step .num{font-size:40px;font-weight:900;color:transparent;-webkit-text-stroke:1px #888}
+  .step h3{margin:14px 0 8px;font-size:15px;letter-spacing:.14em;text-transform:uppercase}
+  .step p{color:var(--muted);line-height:1.7;font-size:14px}
+
+  /* status */
+  .status{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:44px}
+  .pill{border:1px solid var(--border);background:var(--card);padding:14px 22px;display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+  .dot{width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 12px #fff;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+  /* faq */
+  .faq{max-width:760px;margin:44px auto 0;display:grid;gap:12px}
+  details{border:1px solid var(--border);background:var(--card);padding:20px 24px;cursor:pointer}
+  details summary{font-weight:700;letter-spacing:.08em;list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details p{color:var(--muted);margin-top:12px;line-height:1.7}
+
+  /* final cta */
+  .final{text-align:center;border:1px solid var(--border);background:radial-gradient(500px 240px at 50% 0%,rgba(255,255,255,.12),transparent 70%),var(--card);padding:70px 24px}
+  .final img{width:110px;height:110px;border-radius:50%;object-fit:cover;border:1px solid var(--border-bright);box-shadow:0 0 30px rgba(255,255,255,.3)}
+
+  footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:34px 5vw;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:varius(--dim);color:var(--dim);font-size:13px;letter-spacing:.1em}
+</style>
+</head>
+<body>
+<div class="glow"></div><div class="noise"></div>
+
+<nav>
+  <a class="brand" href="#top">
+    <img src="logo.png" alt="Unique Spoofer logo">
+    <div><b>UNIQUE</b><span>SPOOFER</span></div>
+  </a>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#how">How It Works</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <a class="nav-cta" href="#pricing">Buy Now</a>
+</nav>
+
+<header class="hero" id="top">
+  <img class="logo" src="logo.png" alt="UNIQUE SPOOFER — metallic U with crown">
+  <h1><span class="metal">UNIQUE</span><br><span class="metal">SPOOFER</span></h1>
+  <div class="sub">HWID Spoofer — Permanent &amp; Temporary</div>
+  <div class="rule"><span>EST. TRUSTED</span></div>
+  <p class="lead">One click. New identity. Spoof your HWID, wipe your ban, and play clean — with the most reliable spoofer on the market. No bloat. No nonsense. Just results.</p>
+  <div class="cta-row">
+    <a class="btn white" href="#pricing">View Pricing</a>
+    <a class="btn ghost" href="#how">How It Works</a>
+  </div>
+  <div class="hero-stats">
+    <div><b>100%</b><span>Undetected</span></div>
+    <div><b>30s</b><span>Spoof Time</span></div>
+    <div><b>24/7</b><span>Support</span></div>
+    <div><b>10k+</b><span>Users</span></div>
+  </div>
+</header>
+
+<section id="features">
+  <p class="eyebrow">Why Unique</p>
+  <h2>Built To Get You Unbanned</h2>
+  <p class="sec-sub">Every major hardware ID is rewritten in seconds — so anti-cheat systems see a brand-new machine.</p>
+  <div class="grid3">
+    <div class="card"><div class="ic">🛡️</div><h3>Full HWID Spoof</h3><p>CPU, GPU, motherboard, disk, MAC address, SMBIOS, registry and more — every identifier rewritten in one run.</p></div>
+    <div class="card"><div class="ic">⚡</div><h3>30-Second Spoof</h3><p>Download, run, reboot. Your new identity is ready in under a minute. No guides, no stress, no manual edits.</p></div>
+    <div class="card"><div class="ic">👑</div><h3>Perm &amp; Temp</h3><p>Need a quick fix? Go Temp. Banned for good? Go Permanent. Both fully undetected and kept updated.</p></div>
+    <div class="card"><div class="ic">🔄</div><h3>Always Updated</h3><p>We patch faster than anti-cheat. Every update is free for lifetime users — you're never left behind.</p></div>
+    <div class="card"><div class="ic">💬</div><h3>24/7 Support</h3><p>Real humans, fast replies. Stuck after a spoof? We walk you through it until you're back in-game.</p></div>
+    <div class="card"><div class="ic">🔒</div><h3>Safe &amp; Secure</h3><p>No keyloggers. No extra software. Clean, signed builds you can verify before every install.</p></div>
+  </div>
+</section>
+
+<section id="pricing" class="pricing-wrap">
+  <p class="eyebrow">Pricing</p>
+  <h2>Fair Prices. No Catch.</h2>
+  <p class="sec-sub">Pick Permanent or Temporary, then choose One-Time or Lifetime. Prices are locked in — pay once, own it forever.</p>
+
+  <div class="toggle">
+    <div class="toggle-inner">
+      <button id="btn-perm" class="active" onclick="show('perm')">Permanent</button>
+      <button id="btn-temp" onclick="show('temp')">Temporary</button>
+    </div>
+  </div>
+
+  <!-- PERMANENT -->
+  <div id="perm" class="prices">
+    <div class="price-card">
+      <p class="kind">Permanent · One-Time</p>
+      <h3>One-Time</h3>
+      <p class="desc">One full permanent spoof. Change your HWID once and play unbanned — perfect if you only need one clean reset.</p>
+      <div class="price-row"><span class="amount">$14.99</span><span class="per">/ one-time</span></div>
+      <p class="price-note">Single use · instant delivery</p>
+      <ul>
+        <li>Permanent HWID change</li>
+        <li>All IDs spoofed (CPU, GPU, disk, MAC…)</li>
+        <li>Works after reboot</li>
+        <li>1 device</li>
+        <li>Email support</li>
+      </ul>
+      <a class="btn ghost" href="https://discord.gg/Z9FkKAC8Yb" target="_blank" rel="noopener">Buy One-Time</a>
+    </div>
+    <div class="price-card pop">
+      <div class="badge">BEST VALUE</div>
+      <p class="kind">Permanent · Lifetime</p>
+      <h3>Lifetime</h3>
+      <p class="desc">Spoof unlimited times, forever. Re-spoof whenever you want, every update included — never pay again.</p>
+      <div class="price-row"><span class="amount">$34.99</span><span class="per">/ lifetime</span></div>
+      <p class="price-note">Unlimited uses · free updates forever</p>
+      <ul>
+        <li>Everything in One-Time</li>
+        <li>Unlimited spoofs, forever</li>
+        <li>All future updates free</li>
+        <li>Priority 24/7 support</li>
+        <li>1 device</li>
+      </ul>
+      <a class="btn white" href="https://discord.gg/Z9FkKAC8Yb" target="_blank" rel="noopener">Buy Lifetime</a>
+    </div>
+  </div>
+
+  <!-- TEMPORARY -->
+  <div id="temp" class="prices" style="display:none">
+    <div class="price-card">
+      <p class="kind">Temporary · One-Time</p>
+      <h3>One-Time</h3>
+      <p class="desc">A quick one-off temp spoof that lasts until your next reboot. Cheap, fast, and perfect for testing the waters.</p>
+      <div class="price-row"><span class="amount">$6.99</span><span class="per">/ one-time</span></div>
+      <p class="price-note">Single use · resets on reboot</p>
+      <ul>
+        <li>Temporary HWID change</li>
+        <li>All IDs spoofed (CPU, GPU, disk, MAC…)</li>
+        <content>Lasts until reboot</li>
+        <li>1 device</li>
+        <li>Email support</li>
+      </ul>
+      <a class="btn ghost" href="https://discord.gg/Z9FkKAC8Yb" target="_blank" rel="noopener">Buy One-Time</a>
+    </div>
+    <div class="price-card pop">
+      <div class="badge">BEST VALUE</div>
+      <p class="kind">Temporary · Lifetime</p>
+      <h3>Lifetime</h3>
+      <p class="desc">Unlimited temp spoofs, forever. Run it whenever you need a fresh ID — free updates included, never pay again.</p>
+      <div class="price-row"><span class="amount">$19.99</span><span class="per">/ lifetime</span></div>
+      <p class="price-note">Unlimited uses · free updates forever</p>
+      <ul>
+        <li>Everything in One-Time</li>
+        <li>Unlimited temp spoofs, forever</li>
+        <li>All future updates free</li>
+        <li>Priority 24/7 support</li>
+        <li>1 device</li>
+      </ul>
+      <a class="btn white" href="https://discord.gg/Z9FkKAC8Yb" target="_blank" rel="noopener">Buy Lifetime</a>
+    </div>
+  </div>
+
+  <div class="compare">
+    <div>
+      <b>Permanent — $14.99 / $34.99</b>
+      <p>Survives reboots. Your new HWID sticks until you re-spoof. The choice for perma-bans and long-term play.</p>
+    </div>
+    <div>
+      <b>Temporary — $6.99 / $19.99</b>
+      <p>Resets on reboot. Cheaper and quicker — ideal for one match, one test, or a fresh start each session.</p>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <p class="eyebrow">How It Works</p>
+  <h2>Unbanned In 4 Steps</h2>
+  <div class="steps">
+    <div class="step"><div class="num">01</div><h3>Buy</h3><p>Pick Permanent or Temporary, One-Time or Lifetime. Key delivered instantly.</p></div>
+    <div class="step"><div class="num">02</div><h3>Download</h3><p>Grab the loader with your key and run it as administrator. That's it.</p></div>
+    <div class="step"><div class="num">03</div><h3>Spoof</h3><p>Hit spoof, wait 30 seconds, reboot. Your machine now has a brand-new identity.</p></div>
+    <div class="step"><div class="num">04</div><h3>Play</h3><p>Log in, launch your game, and play clean. Temp users re-spoof after each reboot.</p></div>
+  </div>
+  <div class="status">
+    <div class="pill"><span class="dot"></span> Status: Undetected</div>
+    <div class="pill"><span class="dot"></span> Last Update: Today</div>
+    <div class="pill"><span class="dot"></span> Version 3.2</div>
+  </div>
+</section>
+
+<section id="faq">
+  <p class="eyebrow">FAQ</p>
+  <h2>Questions, Answered</h2>
+  <div class="faq">
+    <details><summary>What's the difference between Permanent and Temporary?</summary><p>Permanent changes survive reboots — your new HWID stays until you spoof again. Temporary changes reset when you reboot, so you re-run the tool each session. Permanent costs more because it sticks.</p></details>
+    <details><summary>What does One-Time vs Lifetime mean?</summary><p>One-Time lets you spoof once. Lifetime lets you spoof unlimited times forever and includes every future update free. Lifetime is the best value if you get banned more than once.</p></details>
+    <details><summary>Is it undetected?</summary><p>Yes — both versions are currently undetected and updated as soon as anti-cheat patches land. We post the live status on this page.</p></details>
+    <details><summary>How do I receive my key?</summary><p>Instantly after checkout, by email and on your order page. No waiting, no manual delivery.</p></details>
+    <details><summary>Does it work on my PC?</summary><p>Yes, if you're on Windows 10 or 11 (64-bit). No special hardware needed — it works on any standard setup.</p></details>
+  </div>
+</section>
+
+<section id="buy">
+  <div class="final">
+    <img src="logo.png" alt="Unique Spoofer logo">
+    <h2 style="margin-top:24px">Ready To Play Clean?</h2>
+    <p class="sec-sub">Join 10,000+ unbanned players. Fair prices, instant keys, lifetime support.</p>
+    <div class="cta-row">
+      <a class="btn white" href="https://discord.gg/Z9FkKAC8Yb" target="_blank" rel="noopener">💬 Buy on Discord</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 UNIQUE SPOOFER — All rights reserved.</span>
+  <span>Not affiliated with any game or anti-cheat provider.</span>
+</footer>
+
+<!-- PAY WINDOW -->
+<div id="payOverlay" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.8);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:20px">
+  <div style="background:#111;border:1px solid #fff;max-width:440px;width:100%;padding:32px;box-shadow:0 0 60px rgba(255,255,255,.15)">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <b style="letter-spacing:.25em">CHECKOUT</b>
+      <button onclick="closePay()" style="background:none;border:none;color:#9a9a9a;font-size:22px;cursor:pointer">×</button>
+    </div>
+    <p id="payPlan" style="color:#9a9a9a;letter-spacing:.15em;text-transform:uppercase;font-size:13px;margin-top:14px">Permanent · Lifetime</p>
+    <p style="font-size:44px;font-weight:900;margin-top:6px" id="payPrice">$34.99</p>
+    <div style="display:flex;gap:8px;margin:22px 0">
+      <button class="pm active" data-pm="card" style="flex:1;padding:11px;border:1px solid #4a4a4a;background:#fff;color:#000;font-weight:700;cursor:pointer">Card</button>
+      <button class="pm" data-pm="paypal" style="flex:1;padding:11px;border:1px solid #4a4a4a;background:transparent;color:#fff;font-weight:700;cursor:pointer">PayPal</button>
+      <button class="pm" data-pm="crypto" style="flex:1;padding:11px;border:1px solid #4a4a4a;background:transparent;color:#fff;font-weight:700;cursor:pointer">Crypto</button>
+    </div>
+    <div id="pm-card">
+      <div id="card-element" style="padding:13px;background:#000;border:1px solid #2a2a2a"></div>
+      <p id="card-error" style="color:#ff6b6b;font-size:13px;margin-top:8px"></p>
+    </div>
+    <div id="pm-paypal" style="display:none;color:#9a9a9a;padding:14px 0">You'll be redirected to PayPal to finish.</div>
+    <div id="pm-crypto" style="display:none;color:#9a9a9a;padding:14px 0">BTC / ETH / LTC — address shown after clicking Pay.</div>
+    <a href="https://discord.gg/Z9FkKAC8Yb" target="_blank" rel="noopener" style="display:block;text-align:center;width:100%;padding:15px;background:#fff;color:#000;border:none;font-weight:800;letter-spacing:.2em;text-transform:uppercase;margin-top:22px;cursor:pointer;box-sizing:border-box">💬 Buy on Discord</a>
+    <p style="text-align:center;color:#9a9a9a;font-size:13px;margin-top:14px">Buy at our Discord server — instant key delivery after purchase.</p>
+  </div>
+</div>
+<script src="https://js.stripe.com/v3/"></script>
+<script>
+  function openPay(plan, price){
+    document.getElementById('payPlan').textContent = plan;
+    document.getElementById('payPrice').textContent = price;
+    document.getElementById('payBtnPrice').textContent = price;
+    document.getElementById('payMsg').textContent = '';
+    document.getElementById('payOverlay').style.display = 'flex';
+  }
+  function closePay(){ document.getElementById('payOverlay').style.display = 'none'; }
+  /* ===== REAL PAYMENT LINKS — paste YOUR links here =====
+     Stripe: dashboard.stripe.com → Payment Links → Create
+     PayPal: paypal.com → Payments → Payment Links
+     Crypto: coinbase.com/commerce → Create Charge */
+  const PAY_LINKS = {
+    card:   { 'Permanent · One-Time': 'https://buy.stripe.com/YOUR_PERM_ONETIME', 'Permanent · Lifetime': 'https://buy.stripe.com/YOUR_PERM_LIFETIME', 'Temporary · One-Time': 'https://buy.stripe.com/YOUR_TEMP_ONETIME', 'Temporary · Lifetime': 'https://buy.stripe.com/YOUR_TEMP_LIFETIME' },
+    paypal: { 'Permanent · One-Time': 'https://www.paypal.com/paypalme/YOURNAME/14.99', 'Permanent · Lifetime': 'https://www.paypal.com/paypalme/YOURNAME/34.99', 'Temporary · One-Time': 'https://www.paypal.com/paypalme/YOURNAME/6.99', 'Temporary · Lifetime': 'https://www.paypal.com/paypalme/YOURNAME/19.99' },
+    crypto: { 'Permanent · One-Time': 'https://commerce.coinbase.com/c/YOUR_PERM_ONETIME', 'Permanent · Lifetime': 'https://commerce.coinbase.com/c/YOUR_PERM_LIFETIME', 'Temporary · One-Time': 'https://commerce.coinbase.com/c/YOUR_TEMP_ONETIME', 'Temporary · Lifetime': 'https://commerce.coinbase.com/c/YOUR_TEMP_LIFETIME' }
+  };
+  let activePM = 'card';
+  const STRIPE_PK = 'pk_test_51UpLltDt0FohVHVxu7S5mQf4mFKzMu56BRzT7z4mHNyIOfMUJvDXJqdBDotPxvO14QEPfLxRyTbN4Y8n1u8U7c2p000iQx1JSo';
+  const PRICES = { 'Permanent · One-Time': 1499, 'Permanent · Lifetime': 3499, 'Temporary · One-Time': 699, 'Temporary · Lifetime': 1999 };
+  const stripe = Stripe(STRIPE_PK);
+  const elements = stripe.elements();
+  const card = elements.create('card', { style: { base: { color: '#fff', fontSize: '16px', '::placeholder': { color: '#6b6b6b' } }, invalid: { color: '#ff6b6b' } } });
+  card.mount('#card-element');
+  card.on('change', e => { document.getElementById('card-error').textContent = e.error ? e.error.message : ''; });
+  async function payNow(){
+    const plan = document.getElementById('payPlan').textContent;
+    const msg = document.getElementById('payMsg');
+    if (activePM !== 'card') {
+      const url = PAY_LINKS[activePM][plan];
+      if (url.includes('YOUR')) { msg.textContent = '⚠ Paste your real ' + activePM + ' link into PAY_LINKS first!'; return; }
+      window.location.href = url; return;
+    }
+    msg.textContent = 'Creating payment…';
+    const r = await fetch('/create-payment-intent', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ plan, amount: PRICES[plan] }) });
+    const { client_secret } = await r.json();
+    const result = await stripe.confirmCardPayment(client_secret, { payment_method: { card } });
+    if (result.error) { msg.textContent = '✗ ' + result.error.message; }
+    else { msg.textContent = '✓ Payment successful — key sent to your email!'; closePay(); }
+  }
+  document.querySelectorAll('.price-card .btn').forEach(b => b.addEventListener('click', e => {
+    e.preventDefault();
+    const card = b.closest('.price-card');
+    openPay(card.querySelector('.kind').textContent, card.querySelector('.amount').textContent);
+  }));
+  document.querySelectorAll('.pm').forEach(btn => btn.addEventListener('click', () => {
+    activePM = btn.dataset.pm;
+    document.querySelectorAll('.pm').forEach(x => { x.style.background='transparent'; x.style.color='#fff'; });
+    btn.style.background='#fff'; btn.style.color='#000';
+    ['card','paypal','crypto'].forEach(p => document.getElementById('pm-'+p).style.display = p === btn.dataset.pm ? 'block' : 'none');
+  }));
+  function show(type){
+    document.getElementById('perm').style.display = type === 'perm' ? 'grid' : 'none';
+    document.getElementById('temp').style.display = type === 'temp' ? 'grid' : 'none';
+    document.getElementById('btn-perm').classList.toggle('active', type === 'perm');
+    document.getElementById('btn-temp').classList.toggle('active', type === 'temp');
+  }
+</script>
+</body>
+</html>
