@@ -136,6 +136,7 @@
   /* final cta */
   .final{text-align:center;border:1px solid var(--border);background:radial-gradient(500px 240px at 50% 0%,rgba(255,255,255,.12),transparent 70%),var(--card);padding:70px 24px}
   .final img{width:110px;height:110px;border-radius:50%;object-fit:cover;border:1px solid var(--border-bright);box-shadow:0 0 30px rgba(255,255,255,.3)}
+  #paypal-buy-link:not([href]){display:none}
 
   footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:34px 5vw;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:varius(--dim);color:var(--dim);font-size:13px;letter-spacing:.1em}
 </style>
@@ -318,6 +319,8 @@
     <p class="sec-sub">Join 10,000+ unbanned players. Fair prices, instant keys, lifetime support.</p>
     <div class="cta-row">
       <a class="btn white" href="https://discord.gg/Z9FkKAC8Yb" target="_blank" rel="noopener">💬 Buy on Discord</a>
+      <!-- Add the public PayPal checkout URL as the href to show this link. -->
+      <a id="paypal-buy-link" class="btn ghost" target="_blank" rel="noopener">Buy with PayPal</a>
     </div>
   </div>
 </section>
@@ -338,14 +341,12 @@
     <p style="font-size:44px;font-weight:900;margin-top:6px" id="payPrice">$34.99</p>
     <div style="display:flex;gap:8px;margin:22px 0">
       <button class="pm active" data-pm="card" style="flex:1;padding:11px;border:1px solid #4a4a4a;background:#fff;color:#000;font-weight:700;cursor:pointer">Card</button>
-      <button class="pm" data-pm="paypal" style="flex:1;padding:11px;border:1px solid #4a4a4a;background:transparent;color:#fff;font-weight:700;cursor:pointer">PayPal</button>
       <button class="pm" data-pm="crypto" style="flex:1;padding:11px;border:1px solid #4a4a4a;background:transparent;color:#fff;font-weight:700;cursor:pointer">Crypto</button>
     </div>
     <div id="pm-card">
       <div id="card-element" style="padding:13px;background:#000;border:1px solid #2a2a2a"></div>
       <p id="card-error" style="color:#ff6b6b;font-size:13px;margin-top:8px"></p>
     </div>
-    <div id="pm-paypal" style="display:none;color:#9a9a9a;padding:14px 0">You'll be redirected to PayPal to finish.</div>
     <div id="pm-crypto" style="display:none;color:#9a9a9a;padding:14px 0">BTC / ETH / LTC — address shown after clicking Pay.</div>
     <a href="https://discord.gg/Z9FkKAC8Yb" target="_blank" rel="noopener" style="display:block;text-align:center;width:100%;padding:15px;background:#fff;color:#000;border:none;font-weight:800;letter-spacing:.2em;text-transform:uppercase;margin-top:22px;cursor:pointer;box-sizing:border-box">💬 Buy on Discord</a>
     <p style="text-align:center;color:#9a9a9a;font-size:13px;margin-top:14px">Buy at our Discord server — instant key delivery after purchase.</p>
@@ -363,11 +364,9 @@
   function closePay(){ document.getElementById('payOverlay').style.display = 'none'; }
   /* ===== REAL PAYMENT LINKS — paste YOUR links here =====
      Stripe: dashboard.stripe.com → Payment Links → Create
-     PayPal: paypal.com → Payments → Payment Links
      Crypto: coinbase.com/commerce → Create Charge */
   const PAY_LINKS = {
     card:   { 'Permanent · One-Time': 'https://buy.stripe.com/YOUR_PERM_ONETIME', 'Permanent · Lifetime': 'https://buy.stripe.com/YOUR_PERM_LIFETIME', 'Temporary · One-Time': 'https://buy.stripe.com/YOUR_TEMP_ONETIME', 'Temporary · Lifetime': 'https://buy.stripe.com/YOUR_TEMP_LIFETIME' },
-    paypal: { 'Permanent · One-Time': 'https://www.paypal.com/paypalme/YOURNAME/14.99', 'Permanent · Lifetime': 'https://www.paypal.com/paypalme/YOURNAME/34.99', 'Temporary · One-Time': 'https://www.paypal.com/paypalme/YOURNAME/6.99', 'Temporary · Lifetime': 'https://www.paypal.com/paypalme/YOURNAME/19.99' },
     crypto: { 'Permanent · One-Time': 'https://commerce.coinbase.com/c/YOUR_PERM_ONETIME', 'Permanent · Lifetime': 'https://commerce.coinbase.com/c/YOUR_PERM_LIFETIME', 'Temporary · One-Time': 'https://commerce.coinbase.com/c/YOUR_TEMP_ONETIME', 'Temporary · Lifetime': 'https://commerce.coinbase.com/c/YOUR_TEMP_LIFETIME' }
   };
   let activePM = 'card';
@@ -402,7 +401,7 @@
     activePM = btn.dataset.pm;
     document.querySelectorAll('.pm').forEach(x => { x.style.background='transparent'; x.style.color='#fff'; });
     btn.style.background='#fff'; btn.style.color='#000';
-    ['card','paypal','crypto'].forEach(p => document.getElementById('pm-'+p).style.display = p === btn.dataset.pm ? 'block' : 'none');
+    ['card','crypto'].forEach(p => document.getElementById('pm-'+p).style.display = p === btn.dataset.pm ? 'block' : 'none');
   }));
   function show(type){
     document.getElementById('perm').style.display = type === 'perm' ? 'grid' : 'none';
